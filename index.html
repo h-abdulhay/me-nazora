@@ -1,0 +1,23 @@
+<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Linux test</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Mono&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body>
+<header><b>~/linux-test</b><nav><button data-v="home">Test</button><button data-v="stats">Tahlil</button><button data-v="set">Sozlamalar</button></nav></header>
+<main>
+<section id="home">
+<h1>Bugun nimani takrorlaymiz?</h1>
+<label>Rejim<select id="mode"><option value="bank">Tayyor baza (kalitsiz)</option><option value="special">Special: PDF/DOCX betlari</option><option value="general">General: mavzu bo'yicha</option><option value="wrong">Xatolar ustida ishlash</option></select></label>
+<div id="fileBox" hidden><label>Fayl<input type="file" id="file" accept=".pdf,.docx"></label><div class="row"><label>Betdan<input type="number" id="from" value="1" min="1"></label><label>Betgacha<input type="number" id="to" value="10" min="1"></label></div></div>
+<label id="topicBox" hidden>Mavzu<input id="topic" placeholder="masalan: FHS"></label>
+<div class="row"><label>Savollar soni<input type="number" id="count" list="counts" value="10" min="1" max="100"><datalist id="counts"><option>10<option>20<option>30<option>50</datalist></label>
+<label>Turi<select id="type"><option value="mix">Aralash</option><option value="test">Test</option><option value="write">Yozma</option></select></label>
+<label>Daraja<select id="level"><option value="">Osondan qiyingacha</option><option>oson</option><option>o'rta</option><option>qiyin</option></select></label>
+<label>Vaqt (daqiqa, 0 = cheksiz)<input type="number" id="mins" value="10" min="0"></label></div>
+<button class="main" id="start">Testni boshlash</button><p id="msg" role="status"></p></section>
+<section id="quiz" hidden></section><section id="stats" hidden></section>
+<section id="set" hidden><h1>Sozlamalar</h1>
+<label>Gemini API kaliti (faqat shu brauzerda saqlanadi)<input type="password" id="key"></label>
+<button id="load">Modellarni yuklash</button><label>Model<select id="model"></select></label>
+<h2>Zaxira nusxa</h2><button id="exp">Natijalarni yuklab olish</button><label>Natijalarni tiklash<input type="file" id="imp" accept=".json"></label><button id="wipe">Hamma natijani o'chirish</button></section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+<script src="app.js"></script></body></html>

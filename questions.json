@@ -1,0 +1,8 @@
+[
+{"topic":"FHS","level":"oson","q":"Tizim sozlamalari fayllari qaysi katalogda saqlanadi?","options":["/etc","/var","/tmp","/opt"],"answer":"/etc","why":"/etc — konfiguratsiya fayllari uchun."},
+{"topic":"FHS","level":"o'rta","q":"Loglar odatda qaysi katalogda turadi?","options":["/var/log","/usr/log","/etc/log","/boot"],"answer":"/var/log","why":"/var — o'zgaruvchan ma'lumotlar."},
+{"topic":"Fayllar","level":"oson","q":"Joriy katalog yo'lini ko'rsatadigan buyruq?","answer":"pwd","why":"print working directory."},
+{"topic":"Huquqlar","level":"o'rta","q":"Fayl huquqlarini o'zgartiradigan buyruq?","answer":"chmod","why":"change mode."},
+{"topic":"Huquqlar","level":"qiyin","q":"rwxr-xr-- huquqining sonli ko'rinishi?","answer":"754","why":"rwx=7, r-x=5, r--=4."},
+{"topic":"Jarayonlar","level":"oson","q":"Jarayonlarni real vaqtda kuzatadigan dastur?","options":["top","ls","cat","df"],"answer":"top","why":"top jarayonlarni yangilab turadi."}
+]
