@@ -53,23 +53,24 @@ const o={type,level,topic:$('#topic').value.trim()};
 if(m==='special')o.text=await fileText($('#file').files[0],+$('#from').value,+$('#to').value);else if(!o.topic)throw Error('Mavzu yozing');
 qs=await generate(n,o)}
 if(!qs.length)throw Error('Bu tanlovga mos savol topilmadi');
-S={qs,i:0,score:0,mode:m,t0:Date.now(),end:+$('#mins').value>0?Date.now()+$('#mins').value*6e4:0};$('#msg').textContent='';show('quiz');ask();
+S={qs,i:0,n:0,score:0,mode:m,t0:Date.now(),end:+$('#mins').value>0?Date.now()+$('#mins').value*6e4:0};$('#msg').textContent='';show('quiz');ask();
 clearInterval(timer);timer=setInterval(()=>{if(!S||!S.end)return;const s=Math.ceil((S.end-Date.now())/1000);if(s<=0)return finish();const el=$('#time');if(el)el.textContent=`${s/60|0}:${String(s%60).padStart(2,'0')}`},500)
 }catch(e){$('#msg').textContent='Xato: '+e.message}$('#start').disabled=false};
 function ask(){const q=S.qs[S.i];S.q0=Date.now();
-$('#quiz').innerHTML=`<p>${S.i+1}/${S.qs.length} <span id="time"></span> ${esc(q.topic)}, ${esc(q.level)}</p><div class="q">${esc(q.q)}</div><div id="ans">${q.options?shuffle(q.options).map(o=>`<button class="opt" data-a="${esc(o)}">${esc(o)}</button>`).join(''):'<label>Javobingiz<input id="w" autocomplete="off"></label><button id="send">Tekshirish</button>'}</div><div id="fb"></div><button id="stop">Testni tugatish</button>`;
+$('#quiz').innerHTML=`<p>${S.i+1}/${S.qs.length} <span id="time"></span> ${esc(q.topic)}, ${esc(q.level)}</p><div class="q">${esc(q.q)}</div><div id="ans">${q.options?shuffle(q.options).map(o=>`<button class="opt" data-a="${esc(o)}">${esc(o)}</button>`).join(''):'<label>Javobingiz<input id="w" autocomplete="off"></label><button id="send">Tekshirish</button>'}</div><div id="fb"><button id="skip">Natijaga qo\'shmaslik</button></div><button id="stop">Testni tugatish</button>`;
 $('#stop').onclick=finish;
+$('#skip').onclick=()=>{S.qs.splice(S.i,1);S.i<S.qs.length?ask():finish()};
 document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>check(b.dataset.a,b));
 if(!q.options){$('#send').onclick=()=>check($('#w').value,$('#w'));$('#w').onkeydown=e=>{if(e.key==='Enter')$('#send').click()};$('#w').focus()}}
-function check(a,el){const q=S.qs[S.i],ok=norm(a)===norm(q.answer),rec={d:Date.now(),topic:q.topic,level:q.level,ok,sec:(Date.now()-S.q0)/1000};
-data.answers.push(rec);S.score+=ok;if(ok){if(S.mode==='wrong')delete data.wrong[q.q]}else data.wrong[q.q]=q;put('lt_data',data);
+function check(a,el){const q=S.qs[S.i],ok=norm(a)===norm(q.answer),rec={q:q.q,d:Date.now(),topic:q.topic,level:q.level,ok,sec:(Date.now()-S.q0)/1000};
+data.answers.push(rec);S.n++;S.score+=ok;if(ok){if(S.mode==='wrong')delete data.wrong[q.q]}else data.wrong[q.q]=q;put('lt_data',data);
 el.classList.add(ok?'ok':'bad');$('#ans').querySelectorAll('button,input').forEach(x=>x.disabled=true);
-$('#fb').innerHTML=`<div class="box"><b>${ok?"To'g'ri":'Xato. Javob: '+esc(q.answer)}</b><br>${esc(q.why)}</div>${!ok&&!q.options?'<button id="mine">Javobim ham to\'g\'ri</button>':''}<button id="flag">Savol noto'g'ri</button><button class="main" id="next">Keyingisi</button>`;
+$('#fb').innerHTML=`<div class="box"><b>${ok?"To'g'ri":'Xato. Javob: '+esc(q.answer)}</b><br>${esc(q.why)}</div>${!ok&&!q.options?'<button id="mine">Javobim ham to\'g\'ri</button>':''}<button id="flag">Natijaga qo\'shmaslik</button><button class="main" id="next">Keyingisi</button>`;
 if($('#mine'))$('#mine').onclick=e=>{rec.ok=true;S.score++;delete data.wrong[q.q];put('lt_data',data);e.target.remove()};
-$('#flag').onclick=e=>{data.answers.splice(data.answers.indexOf(rec),1);delete data.wrong[q.q];if(rec.ok)S.score--;S.qs.splice(S.i,1);S.i--;put('lt_data',data);$('#next').click()};
+$('#flag').onclick=e=>{data.answers.splice(data.answers.indexOf(rec),1);delete data.wrong[q.q];if(rec.ok)S.score--;S.n--;S.qs.splice(S.i,1);S.i--;put('lt_data',data);$('#next').click()};
 $('#next').onclick=()=>{++S.i<S.qs.length?ask():finish()};$('#next').focus()}
-function finish(){if(!S)return;const r={d:Date.now(),score:S.score,total:S.qs.length,sec:(Date.now()-S.t0)/1000|0,mode:S.mode};data.tests.push(r);put('lt_data',data);S=null;
-$('#quiz').innerHTML=`<h1>Natija: ${r.score}/${r.total}</h1><p>${r.total?Math.round(r.score/r.total*100):0}%, ${r.sec} soniya. Javobsiz savollar ham umumiy songa kiradi.</p>`}
+function finish(e){if(!S)return;const r={d:Date.now(),score:S.score,total:e?S.n:S.qs.length,sec:(Date.now()-S.t0)/1000|0,mode:S.mode};if(r.total)data.tests.push(r);put('lt_data',data);S=null;
+$('#quiz').innerHTML=`<h1>Natija: ${r.score}/${r.total}</h1><p>${r.total?Math.round(r.score/r.total*100):0}%, ${r.sec} soniya. ${e?'Javobsiz savollar hisobga olinmadi.':''}</p>`}
 function group(list,key){const g={};list.forEach(x=>{const k=key(x);g[k]??=[0,0];g[k][0]+=x.ok;g[k][1]++});return Object.entries(g)}
 const bars=(t,l)=>`<h2>${t}</h2>`+(l.map(([k,[c,n]])=>`<div class="box">${esc(k)}: ${c}/${n} (${Math.round(c/n*100)}%), xato ${n-c}<div class="bar"><i style="width:${c/n*100}%"></i></div></div>`).join('')||"<p>Hali ma'lumot yo'q. Bitta test yeching.</p>");
 function stats(){const a=data.answers,c=a.filter(x=>x.ok).length,day=d=>new Date(d).toLocaleDateString('sv'),days=new Set(a.map(x=>day(x.d)));
@@ -77,7 +78,10 @@ let streak=0,d=Date.now();if(!days.has(day(d)))d-=864e5;while(days.has(day(d))){
 const weak=group(a,x=>x.topic).filter(([,[c,n]])=>n>=3&&c/n<.7).map(([k])=>k);
 $('#stats').innerHTML=`<h1>Tahlil</h1><div class="row">${[['Yechilgan savollar',a.length],["To'g'ri",c],['Xato',a.length-c],['Aniqlik',(a.length?Math.round(c/a.length*100):0)+'%'],['Testlar',data.tests.length],['Ketma-ket kunlar',streak],["O'rtacha vaqt",(a.length?(a.reduce((s,x)=>s+x.sec,0)/a.length).toFixed(1):0)+' s'],['Takrorlash kerak',Object.keys(data.wrong).length]].map(([k,v])=>`<div class="box">${k}<h2>${v}</h2></div>`).join('')}</div>
 <p>${weak.length?'Zaif mavzular: '+esc(weak.join(', ')):''}</p>${bars("Mavzular bo'yicha",group(a,x=>x.topic))}${bars("Daraja bo'yicha",group(a,x=>x.level))}${bars("So'nggi 14 kun",group(a,x=>day(x.d)).slice(-14))}
-<h2>So'nggi testlar</h2>${data.tests.slice(-10).reverse().map(t=>`<div class="box">${new Date(t.d).toLocaleString()}: ${t.score}/${t.total}, ${t.sec} s</div>`).join('')}`}
+<h2>So'nggi testlar</h2>${data.tests.slice(-10).reverse().map(t=>`<div class="box">${new Date(t.d).toLocaleString()}: ${t.score}/${t.total}, ${t.sec} s <button data-del="${t.d}">O'chirish</button></div>`).join('')}`}
 $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='natijalar.json';a.click()};
 $('#imp').onchange=async e=>{try{const j=JSON.parse(await e.target.files[0].text());if(!Array.isArray(j.answers)||!Array.isArray(j.tests)||!j.wrong)throw 0;data=j;put('lt_data',data);alert('Tiklandi')}catch{alert("Fayl noto'g'ri")}};
 $('#wipe').onclick=()=>{if(confirm("Hamma natija o'chirilsinmi?")){data={answers:[],tests:[],wrong:{}};put('lt_data',data)}};
+$('#stats').onclick=e=>{const t=data.tests.find(x=>x.d==e.target.dataset.del);if(!t||!confirm("Shu test natijasi o'chirilsinmi?"))return;
+const from=t.d-(t.sec+2)*1000;data.answers=data.answers.filter(a=>{const mine=a.d>=from&&a.d<=t.d;if(mine&&!a.ok&&a.q)delete data.wrong[a.q];return !mine});
+data.tests=data.tests.filter(x=>x!==t);put('lt_data',data);stats()};
