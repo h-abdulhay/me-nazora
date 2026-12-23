@@ -1,25 +1,22 @@
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font)}
-header{background:var(--term);color:var(--termInk);padding:12px 16px;display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;align-items:center;font-family:'IBM Plex Mono',monospace}
-main{max-width:760px;margin:auto;padding:16px}
-button,input,select{font:inherit;padding:10px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink)}
-button{cursor:pointer}button.main{background:var(--accent);color:#fff;width:100%;margin-top:12px}
-label{display:block;margin:10px 0}label input,label select{display:block;width:100%}
-.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.q{background:var(--term);color:var(--termInk);padding:18px;border-radius:var(--radius);font:18px/1.5 'IBM Plex Mono',monospace}
-.opt{display:block;width:100%;text-align:left;margin:8px 0}.ok{border:2px solid var(--ok);color:var(--ok)}.bad{border:2px solid var(--bad);color:var(--bad)}
-.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin:8px 0}
-.bar{height:8px;background:var(--line)}.bar i{display:block;height:8px;background:var(--accent)}
-:focus-visible{outline:3px solid var(--accent)}
+*{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-.q,.opt,.box{overflow-wrap:anywhere}
-
-@media (max-width:600px){
-  body{font-size:15px}
-  h1{font-size:22px;line-height:1.3}
-  h2{font-size:18px}
-  main{padding:12px}
-  .q{font-size:15px;padding:14px}
-  input,select{font-size:16px;width:100%}
-  header nav{display:flex;width:100%;gap:6px}
-  header nav button{flex:1;padding:8px}
-}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font)}
+header{position:sticky;top:0;z-index:2;background:var(--term);color:var(--termInk);padding:10px max(16px,calc((100% - 760px)/2));display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+header b{font-family:'IBM Plex Mono',monospace}
+nav{display:flex;gap:4px}nav button{background:transparent;color:var(--termInk);border-color:transparent;padding:6px 12px}nav button.on{background:var(--accent);color:#fff}
+main{max-width:760px;margin:auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.25;margin:8px 0 16px}h2{font-size:19px;margin:24px 0 8px}
+button,input,select{font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:var(--radius);background:var(--card);color:var(--ink)}
+button{cursor:pointer;margin:4px 6px 4px 0}button:hover:not(:disabled){border-color:var(--accent)}button:disabled{cursor:default;opacity:.75}
+button.main{display:block;width:100%;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;margin:14px 0}
+#due{width:100%;text-align:left;border-left:5px solid var(--accent);font-weight:600}
+label{display:block;margin:12px 0;font-size:14px;color:var(--muted)}label input,label select{display:block;width:100%;margin-top:4px;font-size:16px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:end}
+.q{background:var(--term);color:var(--termInk);padding:20px;border-radius:var(--radius);font:17px/1.6 'IBM Plex Mono',monospace;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.ok,input.ok{border:2px solid var(--ok);color:var(--ok);opacity:1!important}.opt.bad,input.bad{border:2px solid var(--bad);color:var(--bad);opacity:1!important}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin:8px 0}.box h2{margin:4px 0 0;font-size:24px}
+.pre{white-space:pre-wrap}.q,.opt,.box{overflow-wrap:anywhere}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){body{font-size:15px}h1{font-size:22px}main{padding:12px 12px 40px}.q{font-size:15px;padding:14px}nav{width:100%}nav button{flex:1;margin:0}}
